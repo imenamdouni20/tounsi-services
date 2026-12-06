@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tounsi Services - Accueil</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #fff;
+    color: #102747;
+}
+
+:root {
+    --red: #e51b2b;
+    --blue: #102747;
+    --light: #f5f7fc;
+}
+
+/* HEADER */
+
+header {
+    height: 75px;
+    padding: 0 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    box-shadow: 0 2px 12px #0001;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.logo span { color: var(--red); }
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    font-style: italic;
+    text-align: center;
+    font-weight: normal;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover { color: var(--red); }
+
+nav .active {
+    background: var(--red);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 30px;
+}
+
+.login {
+    background: var(--red);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.menu {
+    display: none;
+    font-size: 25px;
+    border: none;
+    background: none;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 390px;
+    padding: 55px 5%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, rgba(255,255,255,.96), rgba(255,255,255,.60), transparent),
+    url("https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 580px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    line-height: 1.18;
+    margin-bottom: 17px;
+    color: var(--blue);
+}
+
+.hero h1 span { color: var(--red); }
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 40px;
+    padding: 7px;
+    box-shadow: 0 5px 20px #0002;
+    max-width: 510px;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.search button {
+    background: var(--red);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search button:hover { background: var(--blue); }
+
+.hero-note {
+    margin-top: 22px;
+    font-weight: bold;
+    font-style: italic;
+    color: var(--blue);
+}
+
+/* CATEGORIES */
+
+.categories {
+    margin: -5px 3% 25px;
+    padding: 22px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px #0002;
+    position: relative;
+}
+
+.title {
+    text-align: center;
+    font-size: 29px;
+    margin-bottom: 25px;
+    color: var(--blue);
+}
+
+.title span { color: var(--red); }
+
+.category-list {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 15px;
+}
+
+.category {
+    text-align: center;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.category:hover { transform: translateY(-7px); }
+
+.category-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #eaf3ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: auto auto 10px;
+}
+
+.category:nth-child(2) .category-icon { background: #fff0df; }
+.category:nth-child(3) .category-icon { background: #e4f6ff; }
+.category:nth-child(4) .category-icon { background: #f9e8f5; }
+.category:nth-child(5) .category-icon { background: #e5f5e8; }
+.category:nth-child(6) .category-icon { background: #eee8ff; }
+.category:nth-child(7) .category-icon { background: #ffe7e9; }
+
+.category h3 { font-size: 13px; }
+
+/* TRUST BAR */
+
+.trust {
+    padding: 25px 6%;
+    background: #fff0f1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    border-right: 1px solid #e5bfc2;
+}
+
+.trust-item:last-child { border: none; }
+
+.trust-icon {
+    color: var(--red);
+    font-size: 32px;
+}
+
+.trust-item h3 { font-size: 14px; }
+.trust-item p { font-size: 12px; margin-top: 4px; }
+
+/* POPULAR SERVICES */
+
+.services {
+    padding: 45px 4%;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #0002;
+    background: white;
+    transition: .3s;
+}
+
+.service-card:hover { transform: translateY(-7px); }
+
+.service-card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+}
+
+.service-info { padding: 15px; }
+
+.service-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.service-info p {
+    font-size: 12px;
+    color: #687386;
+    margin-bottom: 10px;
+}
+
+.rating {
+    color: #ffae00;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.service-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+}
+
+.price {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.more {
+    background: var(--red);
+    color: white;
+    text-decoration: none;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* WHY CHOOSE US */
+
+.why {
+    padding: 45px 5%;
+    background: #f1f4fc;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 35px;
+    align-items: center;
+    border-radius: 35px;
+}
+
+.why img {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.why-content h2 {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 30px;
+}
+
+.why-content h2 span { color: var(--red); }
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    gap: 15px;
+}
+
+.why-item {
+    padding: 10px;
+    border-right: 1px solid #cbd3e5;
+}
+
+.why-item:last-child { border: none; }
+
+.why-item .icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 3px 10px #0002;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 12px;
+    font-size: 25px;
+}
+
+.why-item h3 { font-size: 13px; }
+
+/* TESTIMONIALS */
+
+.testimonials { padding: 45px 5%; }
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.testimonial {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #0002;
+}
+
+.testimonial img {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.testimonial p {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.stars {
+    color: orange;
+    margin: 5px 0;
+}
+
+/* CTA */
+
+.cta {
+    margin: 0 4% 25px;
+    padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(110deg, #102747, #284e7c);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.cta h2 { font-size: 24px; margin-bottom: 8px; }
+
+.cta p { font-size: 14px; }
+
+.cta a {
+    background: var(--red);
+    padding: 15px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0c203d;
+    color: white;
+    padding: 40px 5% 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 35px;
+    margin-bottom: 30px;
+}
+
+.footer-logo {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.footer-logo span { color: var(--red); }
+
+footer h3 { margin-bottom: 18px; font-size: 16px; }
+
+footer p, footer li {
+    color: #d1d8e5;
+    font-size: 13px;
+    line-height: 2;
+}
+
+footer ul { list-style: none; }
+
+footer a {
+    color: #d1d8e5;
+    text-decoration: none;
+}
+
+footer a:hover { color: white; }
+
+.copyright {
+    border-top: 1px solid #ffffff30;
+    padding-top: 18px;
+    text-align: center;
+    font-size: 12px;
+    color: #cbd3e5;
+}
+
+/* BACK TO TOP */
+
+.top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--red);
+    color: white;
+    font-size: 23px;
+    display: none;
+    cursor: pointer;
+    border: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    nav { gap: 12px; }
+    nav a { font-size: 12px; }
+    .category-list { grid-template-columns: repeat(4, 1fr); }
+    .service-grid { grid-template-columns: repeat(2, 1fr); }
+    .why { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 650px) {
+    header { padding: 12px 4%; }
+    .menu { display: block; }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        background: white;
+        flex-direction: column;
+    }
+
+    nav.show { display: flex; }
+
+    .logo { font-size: 19px; }
+    .login { padding: 10px 13px; font-size: 11px; }
+
+    .hero {
+        padding: 50px 5%;
+        min-height: 420px;
+        background-position: center;
+    }
+
+    .hero h1 { font-size: 33px; }
+    .hero p { font-size: 15px; }
+
+    .search {
+        border-radius: 15px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search button { border-radius: 10px; }
+
+    .title { font-size: 23px; }
+
+    .category-list { grid-template-columns: repeat(2, 1fr); }
+
+    .trust { grid-template-columns: repeat(2, 1fr); }
+
+    .trust-item {
+        border: none;
+        justify-content: flex-start;
+    }
+
+    .service-grid { grid-template-columns: 1fr; }
+
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .testimonial-grid { grid-template-columns: 1fr; }
+
+    .cta {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">
+        🏠 Tounsi <span>Services</span>
+        <small>À vos côtés, partout en Tunisie</small>
+    </div>
+
+    <button class="menu" onclick="toggleMenu()">☰</button>
+
+    <nav id="nav">
+        <a href="index.html" class="active">⌂ Accueil</a>
+        <a href="services.html">Services ⌄</a>
+        <a href="professionnels.html">Professionnels</a>
+        <a href="demande-services.html">Demander un service</a>
+        <a href="apropos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a href="inscription-professionnel.html">Inscription-professionnel</a>
+    </nav>
+
+    <a href="connexion.html" class="login">Connexion</a>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+
+        <h1>
+            Trouvez le bon
+            professionnel
+            <span>près de chez vous !</span>
+        </h1>
+
+        <p>
+            Tous les services dont vous avez besoin,
+            au même endroit. Simple, rapide et fiable !
+        </p>
+
+        <div class="search">
+            <input type="text" id="search"
+            placeholder="🔍 Rechercher un service...">
+
+            <button onclick="searchService()">
+                🔍 Rechercher
+            </button>
+        </div>
+
+        <div class="hero-note">
+            Simple • Rapide • Fiable
+        </div>
+
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories" id="categories">
+
+    <h2 class="title">
+        Nos <span>Catégories</span> de Services
+    </h2>
+
+    <div class="category-list">
+
+        <div class="category" onclick="choose('Plomberie')">
+            <div class="category-icon">🔧</div>
+            <h3>Plomberie</h3>
+        </div>
+
+        <div class="category" onclick="choose('Électricité')">
+            <div class="category-icon">⚡</div>
+            <h3>Électricité</h3>
+        </div>
+
+        <div class="category" onclick="choose('Peinture')">
+            <div class="category-icon">🖌️</div>
+            <h3>Peinture</h3>
+        </div>
+
+        <div class="category" onclick="choose('Ménage')">
+            <div class="category-icon">🧹</div>
+            <h3>Ménage</h3>
+        </div>
+
+        <div class="category" onclick="choose('Jardinage')">
+            <div class="category-icon">🌱</div>
+            <h3>Jardinage</h3>
+        </div>
+
+        <div class="category" onclick="choose('Réparation')">
+            <div class="category-icon">🛠️</div>
+            <h3>Réparation</h3>
+        </div>
+
+        <div class="category" onclick="choose('Transport')">
+            <div class="category-icon">🚚</div>
+            <h3>Transport</h3>
+        </div>
+
+        <div class="category" onclick="choose('Informatique')">
+            <div class="category-icon">💻</div>
+            <h3>Informatique</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- TRUST -->
+
+<section class="trust">
+
+    <div class="trust-item">
+        <div class="trust-icon">🛡️</div>
+        <div>
+            <h3>Professionnels vérifiés</h3>
+            <p>Et de confiance</p>
+        </div>
+    </div>
+
+    <div class="trust-item">
+        <div class="trust-icon">⚡</div>
+        <div>
+            <h3>Réponse rapide</h3>
+            <p>À votre demande</p>
+        </div>
+    </div>
+
+    <div class="trust-item">
+        <div class="trust-icon">🎧</div>
+        <div>
+            <h3>Support client</h3>
+            <p>À votre écoute</p>
+        </div>
+    </div>
+
+    <div class="trust-item">
+        <div class="trust-icon">⭐</div>
+        <div>
+            <h3>Avis clients</h3>
+            <p>Des expériences réelles</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- SERVICES POPULAIRES -->
+
+<section class="services" id="professionnels">
+
+    <h2 class="title">
+        Services <span>Populaires</span>
+    </h2>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=600" alt="Plomberie">
+            <div class="service-info">
+                <h3>Plomberie</h3>
+                <p>Installation, fuite et réparation.</p>
+                <div class="rating">★★★★★ 4.8</div>
+                <div class="service-bottom">
+                    <span class="price">À partir de 30 DT</span>
+                    <a href="services.html" class="more">Voir plus →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600" alt="Électricité">
+            <div class="service-info">
+                <h3>Électricité</h3>
+                <p>Installation et dépannage.</p>
+                <div class="rating">★★★★★ 4.7</div>
+                <div class="service-bottom">
+                    <span class="price">À partir de 40 DT</span>
+                    <a href="services.html" class="more">Voir plus →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600" alt="Peinture">
+            <div class="service-info">
+                <h3>Peinture</h3>
+                <p>Peinture et rénovation.</p>
+                <div class="rating">★★★★★ 4.9</div>
+                <div class="service-bottom">
+                    <span class="price">À partir de 50 DT</span>
+                    <a href="services.html" class="more">Voir plus →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600" alt="Ménage">
+            <div class="service-info">
+                <h3>Ménage</h3>
+                <p>Nettoyage à domicile.</p>
+                <div class="rating">★★★★★ 4.8</div>
+                <div class="service-bottom">
+                    <span class="price">À partir de 30 DT</span>
+                    <a href="services.html" class="more">Voir plus →</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="why" id="about">
+
+    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800"
+    alt="Équipe professionnelle">
+
+    <div class="why-content">
+
+        <h2>
+            Pourquoi choisir
+            <span>Tounsi Services ?</span>
+        </h2>
+
+        <div class="why-grid">
+
+            <div class="why-item">
+                <div class="icon">🛡️</div>
+                <h3>Des professionnels qualifiés</h3>
+            </div>
+
+            <div class="why-item">
+                <div class="icon">⏱️</div>
+                <h3>Un service rapide</h3>
+            </div>
+
+            <div class="why-item">
+                <div class="icon">🎧</div>
+                <h3>Un support à votre écoute</h3>
+            </div>
+
+            <div class="why-item">
+                <div class="icon">🤝</div>
+                <h3>Une plateforme fiable</h3>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- AVIS CLIENTS -->
+
+<section class="testimonials">
+
+    <h2 class="title">
+        Ils nous font <span>confiance</span>
+    </h2>
+
+    <div class="testimonial-grid">
+
+        <div class="testimonial">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Cliente">
+            <div>
+                <p>« Service parfait ! Je recommande Tounsi Services vivement. »</p>
+                <div class="stars">★★★★★</div>
+                <strong>Sarra Ben Ali</strong>
+            </div>
+        </div>
+
+        <div class="testimonial">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client">
+            <div>
+                <p>« Très rapide et professionnel. »</p>
+                <div class="stars">★★★★★</div>
+                <strong>Mohamed Trabelsi</strong>
+            </div>
+        </div>
+
+        <div class="testimonial">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Cliente">
+            <div>
+                <p>« Une plateforme utile et facile à utiliser. »</p>
+                <div class="stars">★★★★★</div>
+                <strong>Inès Mzoughi</strong>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- INSCRIPTION PROFESSIONNEL -->
+
+<section class="cta">
+
+    <div>
+        <h2>Vous êtes un professionnel ?</h2>
+        <p>Rejoignez Tounsi Services et développez votre activité !</p>
+    </div>
+
+    <a href="inscription-professionnel.html">
+        S'inscrire maintenant →
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <div class="footer-grid">
+
+        <div>
+            <div class="footer-logo">
+                🏠 Tounsi <span>Services</span>
+            </div>
+            <p>
+                À vos côtés, partout en Tunisie.
+                Trouvez facilement les professionnels
+                dont vous avez besoin.
+            </p>
+        </div>
+
+        <div>
+            <h3>Liens utiles</h3>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="professionnels.html">Professionnels</a></li>
+                <li><a href="apropos.html">À propos</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Nos services</h3>
+            <ul>
+                <li>Plomberie</li>
+                <li>Électricité</li>
+                <li>Peinture</li>
+                <li>Ménage</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Contactez-nous</h3>
+            <ul>
+                <li>✉ contact@tounsiservices.tn</li>
+                <li>☎ +216 71 234 567</li>
+                <li>📍 Avenue Habib Bourguiba, Tunis, Tunisie</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Tounsi Services. Tous droits réservés.
+        | Conditions générales | Confidentialité
+    </div>
+
+</footer>
+
+<button class="top" id="top" onclick="goTop()">↑</button>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("nav").classList.toggle("show");
+}
+
+function choose(service) {
+    window.location.href =
+    "services.html?service=" + encodeURIComponent(service);
+}
+
+function searchService() {
+    let value = document.getElementById("search").value.trim();
+
+    if (value === "") {
+        alert("Veuillez saisir un service !");
+    } else {
+        window.location.href =
+        "services.html?service=" + encodeURIComponent(value);
+    }
+}
+
+document.getElementById("search").addEventListener("keydown",
+function(e) {
+    if (e.key === "Enter") {
+        searchService();
+    }
+});
+
+window.onscroll = function() {
+    document.getElementById("top").style.display =
+    window.scrollY > 300 ? "block" : "none";
+};
+
+function goTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>

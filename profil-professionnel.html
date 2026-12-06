@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil professionnel - Tounsi Services</title>
+
+<style>
+:root {
+    --red: #e51b2b;
+    --blue: #102747;
+    --light: #f5f7fc;
+    --gray: #6b7280;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--light);
+    color: var(--blue);
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--blue);
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+.login-btn {
+    background: var(--red);
+    color: white;
+    padding: 11px 22px;
+    border-radius: 25px;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* PAGE TITLE */
+
+.page-title {
+    background: linear-gradient(120deg, #102747, #1d4775);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.page-title h1 {
+    font-size: 32px;
+}
+
+.page-title p {
+    margin-top: 10px;
+    color: #dce6f2;
+}
+
+/* PROFILE CONTAINER */
+
+.container {
+    width: 86%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* PROFILE HEADER */
+
+.profile-header {
+    background: white;
+    border-radius: 18px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.profile-photo {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #eaf0f8;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.profession {
+    color: var(--red);
+    font-weight: bold;
+    font-size: 17px;
+    margin-bottom: 13px;
+}
+
+.location {
+    color: var(--gray);
+    margin-bottom: 12px;
+}
+
+.stars {
+    color: #f5a623;
+    font-weight: bold;
+}
+
+.verified {
+    display: inline-block;
+    background: #e5f7ed;
+    color: #16834b;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.contact-button {
+    background: var(--red);
+    color: white;
+    padding: 13px 24px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 18px;
+    border: none;
+    cursor: pointer;
+}
+
+.contact-button:hover {
+    background: var(--blue);
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background: white;
+    text-align: center;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.stat-card h3 {
+    color: var(--red);
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.stat-card p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* CONTENT GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.card h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--red);
+    padding-left: 12px;
+}
+
+.card p {
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+/* SKILLS */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill {
+    background: #eef2f8;
+    color: var(--blue);
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* SERVICES */
+
+.service-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f5;
+    gap: 10px;
+}
+
+.service-item:last-child {
+    border-bottom: none;
+}
+
+.service-item h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.service-item p {
+    font-size: 13px;
+}
+
+.price {
+    color: var(--red);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* EXPERIENCE */
+
+.experience-item {
+    border-left: 3px solid var(--red);
+    padding-left: 18px;
+    margin-bottom: 20px;
+}
+
+.experience-item h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.experience-item span {
+    color: var(--red);
+    font-size: 13px;
+}
+
+/* REVIEWS */
+
+.review {
+    padding: 18px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.review:last-child {
+    border-bottom: none;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.review-header h3 {
+    font-size: 15px;
+}
+
+.review p {
+    font-size: 14px;
+}
+
+.review-stars {
+    color: #f5a623;
+}
+
+/* CONTACT */
+
+.contact-info {
+    margin-bottom: 15px;
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+.contact-info strong {
+    color: var(--blue);
+}
+
+/* CTA */
+
+.cta {
+    background: var(--blue);
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+    margin-top: 30px;
+}
+
+.cta h2 {
+    margin-bottom: 12px;
+}
+
+.cta p {
+    color: #dce6f2;
+    margin-bottom: 20px;
+}
+
+.cta a {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0b1c32;
+    color: white;
+    padding: 40px 7% 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+footer h3 {
+    margin-bottom: 15px;
+}
+
+footer p,
+footer a {
+    color: #bdc9d8;
+    font-size: 14px;
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+}
+
+footer a:hover {
+    color: white;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #34445b;
+    padding-top: 20px;
+    color: #bdc9d8;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 750px) {
+
+    header {
+        padding: 16px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .page-title h1 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">🏠 Tounsi <span>Services</span></div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="professionnels.html">Professionnels</a>
+        <a href="demande-services.html">Demander un service</a>
+        <a href="connexion.html" class="login-btn">Connexion</a>
+    </nav>
+</header>
+
+<!-- TITLE -->
+
+<section class="page-title">
+    <h1>Profil du professionnel</h1>
+    <p>Découvrez les compétences et les services de notre expert.</p>
+</section>
+
+<main class="container">
+
+    <!-- PROFILE HEADER -->
+
+    <section class="profile-header">
+
+        <img
+        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400"
+        alt="Photo du professionnel"
+        class="profile-photo">
+
+        <div class="profile-info">
+
+            <h2>Ahmed Ben Salah</h2>
+
+            <div class="profession">Plombier professionnel</div>
+
+            <div class="location">📍 Tunis, Tunisie</div>
+
+            <div class="stars">★★★★★ 4.9/5 (28 avis)</div>
+
+            <div>
+                <span class="verified">✓ Profil vérifié (exemple)</span>
+            </div>
+
+            <a href="#contact" class="contact-button">
+                Contacter le professionnel
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>8 ans</h3>
+            <p>Expérience professionnelle</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>28</h3>
+            <p>Avis clients</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>50+</h3>
+            <p>Interventions réalisées</p>
+        </div>
+
+    </section>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="content-grid">
+
+        <div>
+
+            <!-- ABOUT -->
+
+            <section class="card">
+
+                <h2>À propos de moi</h2>
+
+                <p>
+                    Je suis un plombier professionnel avec 8 ans
+                    d'expérience dans le domaine de la plomberie.
+                    Je propose des services d'installation,
+                    de réparation et d'entretien pour les maisons
+                    et les entreprises.
+                    Mon objectif est de fournir un travail de qualité,
+                    rapide et adapté aux besoins de chaque client.
+                </p>
+
+            </section>
+
+            <!-- SKILLS -->
+
+            <section class="card">
+
+                <h2>Mes compétences</h2>
+
+                <div class="skills">
+                    <span class="skill">Installation sanitaire</span>
+                    <span class="skill">Réparation de fuites</span>
+                    <span class="skill">Débouchage</span>
+                    <span class="skill">Chauffe-eau</span>
+                    <span class="skill">Entretien des canalisations</span>
+                </div>
+
+            </section>
+
+            <!-- SERVICES -->
+
+            <section class="card">
+
+                <h2>Mes services et tarifs</h2>
+
+                <div class="service-item">
+                    <div>
+                        <h3>Réparation de fuite d'eau</h3>
+                        <p>Détection et réparation des fuites.</p>
+                    </div>
+                    <span class="price">À partir de 30 DT</span>
+                </div>
+
+                <div class="service-item">
+                    <div>
+                        <h3>Installation sanitaire</h3>
+                        <p>Installation des équipements sanitaires.</p>
+                    </div>
+                    <span class="price">À partir de 80 DT</span>
+                </div>
+
+                <div class="service-item">
+                    <div>
+                        <h3>Débouchage des canalisations</h3>
+                        <p>Nettoyage et débouchage des conduites.</p>
+                    </div>
+                    <span class="price">À partir de 40 DT</span>
+                </div>
+
+                <div class="service-item">
+                    <div>
+                        <h3>Installation chauffe-eau</h3>
+                        <p>Installation et remplacement.</p>
+                    </div>
+                    <span class="price">À partir de 60 DT</span>
+                </div>
+
+                <p style="font-size:12px; margin-top:15px;">
+                    * Tarifs indicatifs à titre d'exemple.
+                </p>
+
+            </section>
+
+            <!-- EXPERIENCE -->
+
+            <section class="card">
+
+                <h2>Expérience professionnelle</h2>
+
+                <div class="experience-item">
+                    <h3>Plombier indépendant</h3>
+                    <span>2021 - Aujourd'hui</span>
+                    <p>Interventions et réparations chez les particuliers.</p>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Technicien en plomberie</h3>
+                    <span>2018 - 2021</span>
+                    <p>Installation et entretien des équipements sanitaires.</p>
+                </div>
+
+            </section>
+
+            <!-- REVIEWS -->
+
+            <section class="card">
+
+                <h2>Avis des clients</h2>
+
+                <div class="review">
+                    <div class="review-header">
+                        <h3>Fatma M.</h3>
+                        <span class="review-stars">★★★★★</span>
+                    </div>
+                    <p>Service rapide et professionnel. Je recommande vivement.</p>
+                </div>
+
+                <div class="review">
+                    <div class="review-header">
+                        <h3>Mohamed K.</h3>
+                        <span class="review-stars">★★★★★</span>
+                    </div>
+                    <p>Très bon travail et prix raisonnable. Merci !</p>
+                </div>
+
+                <div class="review">
+                    <div class="review-header">
+                        <h3>Salma B.</h3>
+                        <span class="review-stars">★★★★☆</span>
+                    </div>
+                    <p>Professionnel sérieux et ponctuel.</p>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- SIDEBAR -->
+
+        <aside>
+
+            <section class="card" id="contact">
+
+                <h2>Informations</h2>
+
+                <div class="contact-info">
+                    <strong>📍 Adresse :</strong><br>
+                    Tunis, Tunisie
+                </div>
+
+                <div class="contact-info">
+                    <strong>🕒 Disponibilité :</strong><br>
+                    Du lundi au samedi
+                </div>
+
+                <div class="contact-info">
+                    <strong>⏰ Horaires :</strong><br>
+                    08h00 - 18h00
+                </div>
+
+                <div class="contact-info">
+                    <strong>📞 Téléphone :</strong><br>
+                    Non renseigné
+                </div>
+
+                <button class="contact-button" onclick="contactMessage()">
+                    Demander un contact
+                </button>
+
+            </section>
+
+            <section class="card">
+
+                <h2>Pourquoi me choisir ?</h2>
+
+                <p>✓ Expérience professionnelle</p>
+                <p>✓ Travail soigné</p>
+                <p>✓ Respect des délais</p>
+                <p>✓ Tarifs indicatifs transparents</p>
+                <p>✓ Écoute des besoins du client</p>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- CTA -->
+
+<section class="cta">
+    <h2>Besoin d'un service professionnel ?</h2>
+    <p>Choisissez le professionnel qui correspond à vos besoins.</p>
+    <a href="professionnels.html">Retour aux professionnels</a>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <h3>🏠 Tounsi Services</h3>
+            <p>
+                Votre plateforme tunisienne pour trouver facilement
+                des professionnels et des services de qualité.
+            </p>
+        </div>
+
+        <div>
+            <h3>Liens rapides</h3>
+            <a href="index.html">Accueil</a>
+            <a href="services.html">Services</a>
+            <a href="professionnels.html">Professionnels</a>
+            <a href="inscription.html">Inscription</a>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>📧 contact@tounsiservices.tn</p>
+            <p>📍 Avenue Habib Bourguiba, Tunis, Tunisie</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Tounsi Services - Tous droits réservés.
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("show");
+}
+
+function contactMessage() {
+    alert("La fonctionnalité de contact sera disponible prochainement.");
+}
+
+</script>
+
+</body>
+</html>

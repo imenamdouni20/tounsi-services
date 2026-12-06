@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion - Tounsi Services</title>
+
+<style>
+:root {
+    --red: #e51b2b;
+    --blue: #102747;
+    --light: #f5f7fc;
+    --gray: #6b7280;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--light);
+    color: var(--blue);
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--blue);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+nav a.active {
+    color: var(--red);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* LOGIN SECTION */
+
+.login-section {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #edf2f9, #ffffff);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 950px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(16,39,71,0.12);
+}
+
+/* LEFT SIDE */
+
+.login-left {
+    background: linear-gradient(145deg, #102747, #1d4775);
+    color: white;
+    padding: 55px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-left .icon {
+    font-size: 55px;
+    margin-bottom: 25px;
+}
+
+.login-left h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.login-left h2 span {
+    color: #ff4553;
+}
+
+.login-left p {
+    color: #dce6f2;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.features {
+    list-style: none;
+}
+
+.features li {
+    margin-bottom: 15px;
+    color: #e8eef7;
+}
+
+/* RIGHT SIDE */
+
+.login-right {
+    padding: 50px 40px;
+}
+
+.login-right h1 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce2eb;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(229,27,43,0.08);
+}
+
+/* PASSWORD */
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 50px;
+}
+
+.show-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* OPTIONS */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--gray);
+}
+
+.forgot {
+    color: var(--red);
+    text-decoration: none;
+}
+
+.forgot:hover {
+    text-decoration: underline;
+}
+
+/* BUTTON */
+
+.login-submit {
+    width: 100%;
+    padding: 15px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-submit:hover {
+    background: var(--blue);
+}
+
+/* REGISTER */
+
+.register-text {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.register-text a {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.message {
+    display: none;
+    padding: 12px;
+    margin-top: 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.message.error {
+    display: block;
+    background: #ffe8e8;
+    color: #c62828;
+}
+
+.message.success {
+    display: block;
+    background: #e5f7ed;
+    color: #16834b;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0b1c32;
+    color: white;
+    padding: 35px 7% 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+footer h3 {
+    margin-bottom: 15px;
+}
+
+footer p,
+footer a {
+    color: #bdc9d8;
+    font-size: 14px;
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+}
+
+footer a:hover {
+    color: white;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #34445b;
+    padding-top: 20px;
+    color: #bdc9d8;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 750px) {
+
+    header {
+        padding: 16px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-left {
+        padding: 35px 25px;
+    }
+
+    .login-left h2 {
+        font-size: 25px;
+    }
+
+    .login-right {
+        padding: 35px 25px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 400px) {
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">🏠 Tounsi <span>Services</span></div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="professionnels.html">Professionnels</a>
+        <a href="demande-services.html">Demander un service</a>
+        <a href="connexion.html" class="active">Connexion</a>
+    </nav>
+
+</header>
+
+<!-- LOGIN -->
+
+<section class="login-section">
+
+    <div class="login-container">
+
+        <!-- LEFT -->
+
+        <div class="login-left">
+
+            <div class="icon">🏠</div>
+
+            <h2>Bienvenue sur <span>Tounsi Services</span></h2>
+
+            <p>
+                Connectez-vous à votre compte pour accéder
+                à notre plateforme et profiter de nos services.
+            </p>
+
+            <ul class="features">
+                <li>✓ Trouvez des professionnels facilement</li>
+                <li>✓ Découvrez des services près de chez vous</li>
+                <li>✓ Gérez vos demandes de services</li>
+                <li>✓ Contactez les professionnels</li>
+            </ul>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="login-right">
+
+            <h1>Connexion</h1>
+
+            <p class="subtitle">
+                Entrez vos informations pour accéder à votre compte.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Adresse e-mail</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="exemple@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Entrez votre mot de passe"
+                            required
+                            minlength="6"
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword()"
+                            aria-label="Afficher le mot de passe"
+                        >👁</button>
+
+                    </div>
+                </div>
+
+                <div class="form-options">
+
+                    <label class="remember">
+                        <input type="checkbox" id="remember">
+                        Se souvenir de moi
+                    </label>
+
+                    <a href="#" class="forgot" onclick="forgotPassword(event)">
+                        Mot de passe oublié ?
+                    </a>
+
+                </div>
+
+                <button type="submit" class="login-submit">
+                    Se connecter
+                </button>
+
+                <div id="message" class="message"></div>
+
+            </form>
+
+            <p class="register-text">
+                Vous n'avez pas encore de compte ?
+                <a href="inscription.html">Créer un compte</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <h3>🏠 Tounsi Services</h3>
+            <p>
+                Votre plateforme tunisienne pour trouver facilement
+                des professionnels et des services de qualité.
+            </p>
+        </div>
+
+        <div>
+            <h3>Liens rapides</h3>
+            <a href="index.html">Accueil</a>
+            <a href="services.html">Services</a>
+            <a href="professionnels.html">Professionnels</a>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>📧 contact@tounsiservices.tn</p>
+            <p>📍 Avenue Habib Bourguiba, Tunis, Tunisie</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Tounsi Services - Tous droits réservés.
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("show");
+}
+
+// Afficher ou masquer le mot de passe
+
+function togglePassword() {
+
+    const password = document.getElementById("password");
+    const button = document.querySelector(".show-password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "🙈";
+    } else {
+        password.type = "password";
+        button.textContent = "👁";
+    }
+}
+
+// Mot de passe oublié
+
+function forgotPassword(event) {
+    event.preventDefault();
+
+    alert("La récupération du mot de passe sera disponible prochainement.");
+}
+
+// Vérification du formulaire
+
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    message.className = "message";
+    message.textContent = "";
+
+    if (email === "" || password === "") {
+
+        message.textContent = "Veuillez remplir tous les champs.";
+        message.classList.add("error");
+
+        return;
+    }
+
+    if (password.length < 6) {
+
+        message.textContent = "Le mot de passe doit contenir au moins 6 caractères.";
+        message.classList.add("error");
+
+        return;
+    }
+
+    message.textContent =
+        "Formulaire vérifié ! La connexion réelle nécessite une base de données.";
+
+    message.classList.add("success");
+
+});
+
+</script>
+
+</body>
+</html>

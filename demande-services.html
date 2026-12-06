@@ -1,0 +1,860 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demande de services - Tounsi Services</title>
+
+<style>
+:root {
+    --red: #e51b2b;
+    --blue: #102747;
+    --light: #f5f7fc;
+    --gray: #6b7280;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--light);
+    color: var(--blue);
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--blue);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--red);
+}
+
+.login-btn {
+    background: var(--red);
+    color: white;
+    padding: 11px 22px;
+    border-radius: 25px;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #102747, #1d4775);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #ff4553;
+}
+
+.hero p {
+    color: #dce6f2;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* MAIN */
+
+.container {
+    width: 88%;
+    max-width: 1050px;
+    margin: 45px auto;
+}
+
+.form-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* SIDE INFO */
+
+.info-card {
+    background: var(--blue);
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.info-card h2 {
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.info-card p {
+    color: #dce6f2;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.info-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 22px;
+}
+
+.info-icon {
+    font-size: 23px;
+}
+
+.info-item h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.info-item p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* FORM */
+
+.form-card {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.form-card h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.form-description {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+.form-section-title {
+    font-size: 17px;
+    margin: 28px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e8edf4;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.required {
+    color: var(--red);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+    color: var(--blue);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(229,27,43,0.08);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group small {
+    display: block;
+    color: var(--gray);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* CHECKBOX */
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0;
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.checkbox-group input {
+    margin-top: 3px;
+}
+
+.checkbox-group a {
+    color: var(--red);
+    text-decoration: none;
+}
+
+/* BUTTON */
+
+.submit-btn {
+    width: 100%;
+    background: var(--red);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: var(--blue);
+}
+
+.message {
+    display: none;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.message.success {
+    display: block;
+    background: #e5f7ed;
+    color: #16834b;
+}
+
+.message.error {
+    display: block;
+    background: #ffe8e8;
+    color: #c62828;
+}
+
+/* PROCESS */
+
+.process {
+    margin: 65px 0;
+    text-align: center;
+}
+
+.process h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.process > p {
+    color: var(--gray);
+    margin-bottom: 35px;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.process-item {
+    background: white;
+    padding: 25px 18px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.process-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.process-item h3 {
+    margin-bottom: 10px;
+}
+
+.process-item p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0b1c32;
+    color: white;
+    padding: 40px 7% 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+footer h3 {
+    margin-bottom: 15px;
+}
+
+footer p,
+footer a {
+    color: #bdc9d8;
+    font-size: 14px;
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+}
+
+footer a:hover {
+    color: white;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #34445b;
+    padding-top: 20px;
+    color: #bdc9d8;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+
+    header {
+        padding: 16px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .form-container {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .form-card {
+        padding: 23px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">🏠 Tounsi <span>Services</span></div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="profil-professionnel.html">Profil-professionnel</a>
+        <a href="demande-services.html" class="active">Demander un service</a>
+        <a href="connexion.html" class="login-btn">Connexion</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>Demandez votre <span>service</span></h1>
+
+    <p>
+        Décrivez votre besoin et trouvez le professionnel
+        qui vous correspond.
+    </p>
+
+</section>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <div class="form-container">
+
+        <!-- INFORMATION SIDE -->
+
+        <aside class="info-card">
+
+            <h2>Comment ça marche ?</h2>
+
+            <p>
+                Remplissez le formulaire pour expliquer
+                votre besoin. Notre plateforme vous aidera
+                à trouver un professionnel adapté.
+            </p>
+
+            <div class="info-item">
+                <div class="info-icon">📝</div>
+                <div>
+                    <h3>1. Décrivez votre besoin</h3>
+                    <p>Précisez le type de service souhaité.</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">👨‍🔧</div>
+                <div>
+                    <h3>2. Trouvez un professionnel</h3>
+                    <p>Consultez les professionnels disponibles.</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">🤝</div>
+                <div>
+                    <h3>3. Contactez le professionnel</h3>
+                    <p>Échangez avec lui pour organiser l'intervention.</p>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- REQUEST FORM -->
+
+        <section class="form-card">
+
+            <h2>Formulaire de demande</h2>
+
+            <p class="form-description">
+                Complétez les informations suivantes.
+                Les champs marqués d'un
+                <span class="required">*</span> sont obligatoires.
+            </p>
+
+            <form id="requestForm">
+
+                <h3 class="form-section-title">
+                    1. Informations sur le service
+                </h3>
+
+                <div class="form-group">
+                    <label for="category">
+                        Catégorie de service <span class="required">*</span>
+                    </label>
+
+                    <select id="category" required>
+                        <option value="">Choisir une catégorie</option>
+                        <option>Plomberie</option>
+                        <option>Électricité</option>
+                        <option>Peinture</option>
+                        <option>Ménage</option>
+                        <option>Jardinage</option>
+                        <option>Informatique</option>
+                        <option>Transport</option>
+                        <option>Réparation</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">
+                        Description du besoin <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Décrivez votre problème ou le service dont vous avez besoin..."
+                        required
+                        minlength="10"
+                    ></textarea>
+
+                    <small>Donnez le maximum de détails pour faciliter la recherche.</small>
+                </div>
+
+                <h3 class="form-section-title">
+                    2. Localisation et disponibilité
+                </h3>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="governorate">
+                            Gouvernorat <span class="required">*</span>
+                        </label>
+
+                        <select id="governorate" required>
+                            <option value="">Choisir un gouvernorat</option>
+                            <option>Tunis</option>
+                            <option>Ariana</option>
+                            <option>Ben Arous</option>
+                            <option>Manouba</option>
+                            <option>Sousse</option>
+                            <option>Monastir</option>
+                            <option>Mahdia</option>
+                            <option>Sfax</option>
+                            <option>Nabeul</option>
+                            <option>Bizerte</option>
+                            <option>Gabès</option>
+                            <option>Gafsa</option>
+                            <option>Kairouan</option>
+                            <option>Kasserine</option>
+                            <option>Kébili</option>
+                            <option>Kef</option>
+                            <option>Médenine</option>
+                            <option>Siliana</option>
+                            <option>Sidi Bouzid</option>
+                            <option>Tataouine</option>
+                            <option>Tozeur</option>
+                            <option>Zaghouan</option>
+                            <option>Jendouba</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">
+                            Ville / Délégation <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="city"
+                            placeholder="Exemple : La Marsa"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="date">
+                            Date souhaitée <span class="required">*</span>
+                        </label>
+
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Heure souhaitée</label>
+
+                        <input type="time" id="time">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Budget estimé (DT)</label>
+
+                    <input
+                        type="number"
+                        id="budget"
+                        min="0"
+                        placeholder="Exemple : 100"
+                    >
+
+                    <small>Vous pouvez laisser ce champ vide si vous n'avez pas encore fixé votre budget.</small>
+                </div>
+
+                <h3 class="form-section-title">
+                    3. Vos coordonnées
+                </h3>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="fullname">
+                            Nom et prénom <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullname"
+                            placeholder="Votre nom complet"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">
+                            Téléphone <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Exemple : 20 123 456"
+                            pattern="[0-9 +()-]{8,15}"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="email">
+                        Adresse e-mail <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="exemple@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" required>
+
+                    <label for="terms">
+                        J'accepte que mes informations soient utilisées
+                        pour traiter ma demande de service.
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Envoyer ma demande
+                </button>
+
+                <div id="message" class="message"></div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <!-- PROCESS -->
+
+    <section class="process">
+
+        <h2>Les étapes de votre demande</h2>
+
+        <p>Une démarche simple pour trouver le bon professionnel.</p>
+
+        <div class="process-grid">
+
+            <div class="process-item">
+                <div class="process-icon">📋</div>
+                <h3>Déposer une demande</h3>
+                <p>Remplissez le formulaire avec les informations nécessaires.</p>
+            </div>
+
+            <div class="process-item">
+                <div class="process-icon">🔎</div>
+                <h3>Recherche d'un expert</h3>
+                <p>Identifiez un professionnel adapté à votre besoin.</p>
+            </div>
+
+            <div class="process-item">
+                <div class="process-icon">🤝</div>
+                <h3>Réaliser le service</h3>
+                <p>Prenez contact avec le professionnel pour organiser le travail.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <h3>🏠 Tounsi Services</h3>
+            <p>
+                Votre plateforme tunisienne pour trouver facilement
+                des professionnels et des services de qualité.
+            </p>
+        </div>
+
+        <div>
+            <h3>Liens rapides</h3>
+            <a href="index.html">Accueil</a>
+            <a href="services.html">Services</a>
+            <a href="professionnels.html">Professionnels</a>
+            <a href="connexion.html">Connexion</a>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>📧 contact@tounsiservices.tn</p>
+            <p>📍 Avenue Habib Bourguiba, Tunis, Tunisie</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Tounsi Services - Tous droits réservés.
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("show");
+}
+
+// Définir la date minimale à aujourd'hui
+
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+const localDate = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localDate;
+
+// Vérification et envoi du formulaire
+
+document.getElementById("requestForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const message = document.getElementById("message");
+
+    const fullname = document.getElementById("fullname").value.trim();
+    const category = document.getElementById("category").value;
+    const description = document.getElementById("description").value.trim();
+
+    message.className = "message";
+    message.textContent = "";
+
+    if (!fullname || !category || description.length < 10) {
+
+        message.textContent = "Veuillez vérifier les informations du formulaire.";
+        message.classList.add("error");
+
+        return;
+    }
+
+    message.innerHTML =
+        "✓ Votre formulaire est valide ! Votre demande est prête. " +
+        "L'enregistrement réel nécessite une base de données.";
+
+    message.classList.add("success");
+
+});
+
+</script>
+
+</body>
+</html>

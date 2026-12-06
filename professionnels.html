@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professionnels - Tounsi Services</title>
+
+<style>
+:root {
+    --red: #e51b2b;
+    --blue: #102747;
+    --light: #f5f7fc;
+    --white: #ffffff;
+    --gray: #6b7280;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--light);
+    color: var(--blue);
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--blue);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--red);
+}
+
+.login-btn {
+    background: var(--red);
+    color: white;
+    padding: 11px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-btn:hover {
+    background: var(--blue);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #102747, #1d4775);
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #ff4553;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #e0e8f3;
+    margin-bottom: 30px;
+}
+
+.search-box {
+    background: white;
+    max-width: 650px;
+    margin: auto;
+    display: flex;
+    padding: 8px;
+    border-radius: 40px;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 14px 20px;
+    font-size: 15px;
+    min-width: 0;
+}
+
+.search-box button {
+    border: none;
+    background: var(--red);
+    color: white;
+    padding: 14px 27px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* GENERAL */
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    margin: 55px 0 30px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-title h2 span {
+    color: var(--red);
+}
+
+.section-title p {
+    color: var(--gray);
+}
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    border: 1px solid #dce2eb;
+    background: white;
+    color: var(--blue);
+    padding: 11px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+}
+
+/* PROFESSIONAL CARDS */
+
+.professionals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.professional-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.3s;
+    text-align: center;
+}
+
+.professional-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.card-top {
+    background: #eaf0f8;
+    padding: 28px 15px 18px;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 4px solid white;
+    object-fit: cover;
+    margin-bottom: 12px;
+}
+
+.professional-card h3 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.job {
+    color: var(--red);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.info {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: var(--gray);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.rating {
+    color: #f5a623;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.description {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 45px;
+    margin-bottom: 20px;
+}
+
+.profile-btn {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    text-decoration: none;
+    padding: 11px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.profile-btn:hover {
+    background: var(--red);
+}
+
+.no-result {
+    display: none;
+    text-align: center;
+    color: var(--gray);
+    padding: 35px;
+    grid-column: 1 / -1;
+}
+
+/* ADVANTAGES */
+
+.advantages {
+    background: white;
+    padding: 45px 7%;
+    margin-bottom: 60px;
+}
+
+.advantages h2 {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.advantage {
+    padding: 20px;
+}
+
+.advantage .icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.advantage h3 {
+    margin-bottom: 10px;
+}
+
+.advantage p {
+    color: var(--gray);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* CTA */
+
+.cta {
+    background: var(--blue);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+    margin-bottom: 60px;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #dce6f2;
+    margin-bottom: 25px;
+}
+
+.cta a {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0b1c32;
+    color: white;
+    padding: 45px 7% 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 30px;
+}
+
+footer h3 {
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #bdc9d8;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+footer a {
+    display: block;
+    color: #bdc9d8;
+    text-decoration: none;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+footer a:hover {
+    color: white;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #34445b;
+    padding-top: 20px;
+    color: #bdc9d8;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .professionals-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 16px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .search-box {
+        flex-direction: column;
+        border-radius: 15px;
+        gap: 8px;
+    }
+
+    .search-box button {
+        border-radius: 10px;
+    }
+
+    .professionals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .advantages-grid,
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">🏠 Tounsi <span>Services</span></div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="professionnels.html" class="active">Professionnels</a>
+        <a href="demande-services.html">Demander un service</a>
+        <a href="connexion.html" class="login-btn">Connexion</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <h1>Découvrez nos <span>professionnels</span></h1>
+
+    <p>Des experts qualifiés pour répondre à tous vos besoins en Tunisie.</p>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+        placeholder="Rechercher un professionnel ou un métier...">
+
+        <button onclick="searchProfessionals()">Rechercher</button>
+    </div>
+</section>
+
+<!-- PROFESSIONALS -->
+
+<section class="container">
+
+    <div class="section-title">
+        <h2>Nos <span>professionnels</span></h2>
+        <p>Trouvez le professionnel idéal pour votre prochain projet.</p>
+    </div>
+
+    <!-- FILTERS -->
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterProfessionals('Tous', this)">Tous</button>
+        <button class="filter-btn" onclick="filterProfessionals('Plombier', this)">Plombiers</button>
+        <button class="filter-btn" onclick="filterProfessionals('Électricien', this)">Électriciens</button>
+        <button class="filter-btn" onclick="filterProfessionals('Peintre', this)">Peintres</button>
+        <button class="filter-btn" onclick="filterProfessionals('Ménage', this)">Ménage</button>
+        <button class="filter-btn" onclick="filterProfessionals('Jardinier', this)">Jardiniers</button>
+        <button class="filter-btn" onclick="filterProfessionals('Informatique', this)">Informatique</button>
+    </div>
+
+    <div class="professionals-grid" id="professionalsGrid">
+
+        <!-- PROFESSIONNEL 1 -->
+
+        <div class="professional-card" data-category="Plombier">
+            <div class="card-top">
+                <img class="avatar"
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300"
+                alt="Professionnel">
+                <h3>Ahmed Ben Salah</h3>
+                <p class="job">Plombier professionnel</p>
+            </div>
+
+            <div class="card-body">
+                <div class="info">
+                    <span>📍 Tunis</span>
+                    <span>⏳ 8 ans d'expérience</span>
+                </div>
+                <div class="rating">★★★★★ 4.9/5</div>
+                <p class="description">Spécialiste en installation et réparation de plomberie.</p>
+                <a href="profil-professionnel.html" class="profile-btn">Voir le profil</a>
+            </div>
+        </div>
+
+        <!-- PROFESSIONNEL 2 -->
+
+        <div class="professional-card" data-category="Électricien">
+            <div class="card-top">
+                <img class="avatar"
+                src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300"
+                alt="Professionnel">
+                <h3>Mohamed Trabelsi</h3>
+                <p class="job">Électricien</p>
+            </div>
+
+            <div class="card-body">
+                <div class="info">
+                    <span>📍 Ariana</span>
+                    <span>⏳ 6 ans d'expérience</span>
+                </div>
+                <div class="rating">★★★★★ 4.8/5</div>
+                <p class="description">Installation électrique, maintenance et dépannage.</p>
+                <a href="profil-professionnel.html" class="profile-btn">Voir le profil</a>
+            </div>
+        </div>
+
+        <!-- PROFESSIONNEL 3 -->
+
+        <div class="professional-card" data-category="Peintre">
+            <div class="card-top">
+                <img class="avatar"
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300"
+                alt="Professionnel">
+                <h3>Youssef Gharbi</h3>
+                <p class="job">Peintre en bâtiment</p>
+            </div>
+
+            <div class="card-body">
+                <div class="info">
+                    <span>📍 Sousse</span>
+                    <span>⏳ 10 ans d'expérience</span>
+                </div>
+                <div class="rating">★★★★★ 4.7/5</div>
+                <p class="description">Peinture intérieure et extérieure et décoration.</p>
+                <a href="profil-professionnel.html" class="profile-btn">Voir le profil</a>
+            </div>
+        </div>
+
+        <!-- PROFESSIONNEL 4 -->
+
+        <div class="professional-card" data-category="Ménage">
+            <div class="card-top">
+                <img class="avatar"
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300"
+                alt="Professionnelle">
+                <h3>Amira Mansouri</h3>
+                <p class="job">Agent de ménage</p>
+            </div>
+
+            <div class="card-body">
+                <div class="info">
+                    <span>📍 Tunis</span>
+                    <span>⏳ 5 ans d'expérience</span>
+                </div>
+                <div class="rating">★★★★★ 4.9/5</div>
+                <p class="description">Nettoyage et entretien des maisons et appartements.</p>
+                <a href="profil-professionnel.html" class="profile-btn">Voir le profil</a>
+            </div>
+        </div>
+
+        <!-- PROFESSIONNEL 5 -->
+
+        <div class="professional-card" data-category="Jardinier">
+            <div class="card-top">
+                <img class="avatar"
+                src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=300"
+                alt="Professionnel">
+                <h3>Walid Ben Amor</h3>
+                <p class="job">Jardinier</p>
+            </div>
+
+            <div class="card-body">
+                <div class="info">
+                    <span>📍 Nabeul</span>
+                    <span>⏳ 7 ans d'expérience</span>
+                </div>
+                <div class="rating">★★★★★ 4.6/5</div>
+                <p class="description">Entretien des jardins, taille et aménagement paysager.</p>
+                <a href="profil-professionnel.html" class="profile-btn">Voir le profil</a>
+            </div>
+        </div>
+
+        <!-- PROFESSIONNEL 6 -->
+
+        <div class="professional-card" data-category="Informatique">
+            <div class="card-top">
+                <img class="avatar"
+                src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=300"
+                alt="Professionnel">
+                <h3>Karim Jlassi</h3>
+                <p class="job">Technicien informatique</p>
+            </div>
+
+            <div class="card-body">
+                <div class="info">
+                    <span>📍 Monastir</span>
+                    <span>⏳ 4 ans d'expérience</span>
+                </div>
+                <div class="rating">★★★★★ 4.8/5</div>
+                <p class="description">Réparation d'ordinateurs et assistance informatique.</p>
+                <a href="profil-professionnel.html" class="profile-btn">Voir le profil</a>
+            </div>
+        </div>
+
+        <p class="no-result" id="noResult">
+            Aucun professionnel trouvé. Essayez une autre recherche.
+        </p>
+
+    </div>
+</section>
+
+<!-- ADVANTAGES -->
+
+<section class="advantages">
+    <h2>Pourquoi choisir nos professionnels ?</h2>
+
+    <div class="advantages-grid">
+
+        <div class="advantage">
+            <div class="icon">⭐</div>
+            <h3>Professionnels évalués</h3>
+            <p>Consultez les avis et les notes pour choisir le bon professionnel.</p>
+        </div>
+
+        <div class="advantage">
+            <div class="icon">🛡️</div>
+            <h3>Plus de confiance</h3>
+            <p>Accédez aux informations des professionnels avant de faire votre choix.</p>
+        </div>
+
+        <div class="advantage">
+            <div class="icon">⚡</div>
+            <h3>Recherche rapide</h3>
+            <p>Trouvez facilement un professionnel selon votre besoin et votre région.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+    <h2>Vous êtes un professionnel ?</h2>
+    <p>Rejoignez Tounsi Services et présentez vos compétences à de nouveaux clients.</p>
+    <a href="inscription-professionnel.html">Rejoindre la plateforme</a>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="footer-content">
+
+        <div>
+            <h3>🏠 Tounsi Services</h3>
+            <p>Votre plateforme tunisienne pour trouver facilement des professionnels de confiance et des services de qualité.</p>
+        </div>
+
+        <div>
+            <h3>Liens rapides</h3>
+            <a href="index.html">Accueil</a>
+            <a href="services.html">Services</a>
+            <a href="professionnels.html">Professionnels</a>
+            <a href="inscription.html">Inscription</a>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>📧 contact@tounsiservices.tn</p>
+            <p>📍 Avenue Habib Bourguiba, Tunis, Tunisie</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Tounsi Services - Tous droits réservés.
+    </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let currentCategory = "Tous";
+
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("show");
+}
+
+function filterProfessionals(category, button) {
+
+    currentCategory = category;
+
+    let buttons = document.querySelectorAll(".filter-btn");
+
+    buttons.forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    applyFilters();
+}
+
+function searchProfessionals() {
+    applyFilters();
+}
+
+function applyFilters() {
+
+    let search = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    let cards = document.querySelectorAll(".professional-card");
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+
+        let category = card.dataset.category;
+        let text = card.innerText.toLowerCase();
+
+        let categoryMatch =
+            currentCategory === "Tous" ||
+            category === currentCategory;
+
+        let searchMatch = text.includes(search);
+
+        if (categoryMatch && searchMatch) {
+            card.style.display = "block";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    document.getElementById("noResult").style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+
+// Recherche en temps réel
+
+document.getElementById("searchInput").addEventListener("input", function() {
+    applyFilters();
+});
+
+</script>
+
+</body>
+</html>

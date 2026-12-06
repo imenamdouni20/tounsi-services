@@ -1,0 +1,851 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À propos - Tounsi Services</title>
+
+<style>
+:root {
+    --red: #e51b2b;
+    --blue: #102747;
+    --light: #f5f7fc;
+    --gray: #6b7280;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--light);
+    color: var(--blue);
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--blue);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--red);
+}
+
+.login-btn {
+    background: var(--red);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 25px;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #102747, #1d4775);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #ff4553;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #dce6f2;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* GENERAL */
+
+.container {
+    width: 86%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.section-title h2 span {
+    color: var(--red);
+}
+
+.section-title p {
+    color: var(--gray);
+    line-height: 1.7;
+}
+
+/* PRESENTATION */
+
+.presentation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+    padding: 75px 0;
+}
+
+.presentation-image {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.presentation-text h2 {
+    font-size: 31px;
+    margin-bottom: 20px;
+}
+
+.presentation-text h2 span {
+    color: var(--red);
+}
+
+.presentation-text p {
+    color: var(--gray);
+    line-height: 1.9;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+/* STATISTICS */
+
+.statistics {
+    background: white;
+    padding: 45px 7%;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.stat-item h3 {
+    font-size: 35px;
+    color: var(--red);
+    margin-bottom: 10px;
+}
+
+.stat-item p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* MISSION VISION */
+
+.mission {
+    padding: 75px 0;
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.mission-card {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border-top: 4px solid var(--red);
+}
+
+.mission-icon {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.mission-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.mission-card p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* OBJECTIVES */
+
+.objectives {
+    background: #eaf0f8;
+    padding: 70px 7%;
+}
+
+.objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.objective-card {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.objective-card:hover {
+    transform: translateY(-7px);
+}
+
+.objective-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.objective-card h3 {
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.objective-card p {
+    color: var(--gray);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* VALUES */
+
+.values {
+    padding: 75px 0;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.value-item {
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.value-icon {
+    background: #ffe8e8;
+    width: 75px;
+    height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    font-size: 32px;
+}
+
+.value-item h3 {
+    margin-bottom: 10px;
+}
+
+.value-item p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* AUDIENCE */
+
+.audience {
+    background: white;
+    padding: 70px 7%;
+}
+
+.audience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.audience-card {
+    padding: 35px;
+    border-radius: 16px;
+    background: var(--light);
+}
+
+.audience-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.audience-card p {
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.audience-card a {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 12px 23px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* CTA */
+
+.cta {
+    background: var(--blue);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #dce6f2;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.cta a {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0b1c32;
+    color: white;
+    padding: 45px 7% 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+footer h3 {
+    margin-bottom: 15px;
+}
+
+footer p,
+footer a {
+    color: #bdc9d8;
+    font-size: 14px;
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+}
+
+footer a:hover {
+    color: white;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #34445b;
+    padding-top: 20px;
+    color: #bdc9d8;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+
+    header {
+        padding: 16px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .presentation {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics-grid,
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .objectives-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .mission-grid,
+    .objectives-grid,
+    .audience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics-grid,
+    .values-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .presentation-image {
+        height: 260px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">🏠 Tounsi <span>Services</span></div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="professionnels.html">Professionnels</a>
+        <a href="apropos.html" class="active">À propos</a>
+        <a href="connexion.html" class="login-btn">Connexion</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>À propos de <span>Tounsi Services</span></h1>
+
+    <p>
+        Une plateforme tunisienne qui rapproche les clients
+        et les professionnels pour rendre l'accès aux services
+        plus simple, rapide et accessible.
+    </p>
+
+</section>
+
+<!-- PRESENTATION -->
+
+<main class="container">
+
+    <section class="presentation">
+
+        <div>
+            <img
+                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900"
+                alt="Équipe travaillant ensemble"
+                class="presentation-image"
+            >
+        </div>
+
+        <div class="presentation-text">
+
+            <h2>Qui <span>sommes-nous ?</span></h2>
+
+            <p>
+                Tounsi Services est un projet de plateforme numérique
+                conçu pour faciliter la mise en relation entre les
+                particuliers et les professionnels de différents domaines
+                en Tunisie.
+            </p>
+
+            <p>
+                Notre plateforme permet aux utilisateurs de rechercher
+                des services, de découvrir les compétences des professionnels
+                et de déposer facilement leurs demandes.
+            </p>
+
+            <p>
+                Notre objectif est de proposer un espace simple,
+                pratique et accessible qui valorise les compétences
+                locales et facilite le quotidien des citoyens.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- STATISTICS -->
+
+<section class="statistics">
+
+    <div class="statistics-grid">
+
+        <div class="stat-item">
+            <h3>24/7</h3>
+            <p>Accès à la plateforme</p>
+        </div>
+
+        <div class="stat-item">
+            <h3>+10</h3>
+            <p>Catégories de services</p>
+        </div>
+
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>Orientation vers les services locaux</p>
+        </div>
+
+        <div class="stat-item">
+            <h3>1</h3>
+            <p>Objectif : simplifier vos recherches</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MISSION AND VISION -->
+
+<section class="mission container">
+
+    <div class="section-title">
+        <h2>Notre <span>mission et notre vision</span></h2>
+        <p>Les principes qui guident le développement de notre plateforme.</p>
+    </div>
+
+    <div class="mission-grid">
+
+        <div class="mission-card">
+
+            <div class="mission-icon">🎯</div>
+
+            <h3>Notre mission</h3>
+
+            <p>
+                Faciliter la recherche de services en mettant en relation
+                les clients avec des professionnels adaptés à leurs besoins.
+                Nous souhaitons simplifier les démarches, améliorer
+                l'expérience des utilisateurs et valoriser le travail local.
+            </p>
+
+        </div>
+
+        <div class="mission-card">
+
+            <div class="mission-icon">🚀</div>
+
+            <h3>Notre vision</h3>
+
+            <p>
+                Devenir une plateforme de référence en Tunisie dans le
+                domaine des services à domicile et professionnels,
+                en développant un environnement numérique accessible,
+                moderne et fondé sur la confiance.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OBJECTIVES -->
+
+<section class="objectives">
+
+    <div class="section-title">
+
+        <h2>Nos <span>objectifs</span></h2>
+
+        <p>Ce que nous souhaitons apporter à nos utilisateurs.</p>
+
+    </div>
+
+    <div class="objectives-grid">
+
+        <div class="objective-card">
+            <div class="objective-icon">🔎</div>
+            <h3>Faciliter la recherche</h3>
+            <p>Permettre aux clients de trouver rapidement le service dont ils ont besoin.</p>
+        </div>
+
+        <div class="objective-card">
+            <div class="objective-icon">👨‍🔧</div>
+            <h3>Valoriser les compétences</h3>
+            <p>Donner aux professionnels locaux une meilleure visibilité.</p>
+        </div>
+
+        <div class="objective-card">
+            <div class="objective-icon">🤝</div>
+            <h3>Créer la confiance</h3>
+            <p>Encourager les échanges entre les clients et les prestataires.</p>
+        </div>
+
+        <div class="objective-card">
+            <div class="objective-icon">📱</div>
+            <h3>Digitaliser les services</h3>
+            <p>Utiliser le numérique pour rendre les démarches plus simples.</p>
+        </div>
+
+        <div class="objective-card">
+            <div class="objective-icon">⏱️</div>
+            <h3>Gagner du temps</h3>
+            <p>Réduire le temps consacré à la recherche d'un professionnel.</p>
+        </div>
+
+        <div class="objective-card">
+            <div class="objective-icon">🇹🇳</div>
+            <h3>Soutenir le marché local</h3>
+            <p>Favoriser la visibilité des services et des compétences en Tunisie.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- VALUES -->
+
+<section class="values container">
+
+    <div class="section-title">
+        <h2>Nos <span>valeurs</span></h2>
+        <p>Les valeurs essentielles de Tounsi Services.</p>
+    </div>
+
+    <div class="values-grid">
+
+        <div class="value-item">
+            <div class="value-icon">⭐</div>
+            <h3>Qualité</h3>
+            <p>Encourager des prestations adaptées aux attentes des clients.</p>
+        </div>
+
+        <div class="value-item">
+            <div class="value-icon">🛡️</div>
+            <h3>Confiance</h3>
+            <p>Favoriser des relations transparentes entre les utilisateurs.</p>
+        </div>
+
+        <div class="value-item">
+            <div class="value-icon">⚡</div>
+            <h3>Rapidité</h3>
+            <p>Faciliter les recherches et les demandes de services.</p>
+        </div>
+
+        <div class="value-item">
+            <div class="value-icon">💡</div>
+            <h3>Innovation</h3>
+            <p>Proposer une solution numérique moderne et évolutive.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CLIENTS AND PROFESSIONALS -->
+
+<section class="audience">
+
+    <div class="section-title">
+        <h2>À qui s'adresse <span>notre plateforme ?</span></h2>
+        <p>Une solution pensée pour deux catégories d'utilisateurs.</p>
+    </div>
+
+    <div class="audience-grid">
+
+        <div class="audience-card">
+
+            <h3>👥 Pour les clients</h3>
+
+            <p>
+                Les particuliers peuvent rechercher des services,
+                comparer les profils des professionnels et déposer
+                des demandes selon leurs besoins.
+            </p>
+
+            <a href="demande-services.html">Demander un service</a>
+
+        </div>
+
+        <div class="audience-card">
+
+            <h3>👨‍🔧 Pour les professionnels</h3>
+
+            <p>
+                Les prestataires peuvent présenter leurs compétences,
+                publier leurs services et développer leur visibilité
+                auprès de nouveaux clients.
+            </p>
+
+            <a href="inscription-professionnel.html">Rejoindre la plateforme</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+    <h2>Rejoignez l'aventure Tounsi Services !</h2>
+
+    <p>
+        Que vous soyez à la recherche d'un service ou un professionnel
+        souhaitant développer son activité, notre plateforme est faite
+        pour vous.
+    </p>
+
+    <a href="connexion.html">Créer un compte</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <h3>🏠 Tounsi Services</h3>
+            <p>
+                Votre plateforme tunisienne pour trouver facilement
+                des professionnels et des services de qualité.
+            </p>
+        </div>
+
+        <div>
+            <h3>Liens rapides</h3>
+            <a href="index.html">Accueil</a>
+            <a href="services.html">Services</a>
+            <a href="professionnels.html">Professionnels</a>
+            <a href="demande-services.html">Demander un service</a>
+            <a href="apropos.html">À propos</a>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>📧 contact@tounsiservices.tn</p>
+            <p>📍 Avenue Habib Bourguiba, Tunis, Tunisie</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Tounsi Services - Tous droits réservés.
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("show");
+}
+
+</script>
+
+</body>
+</html>
